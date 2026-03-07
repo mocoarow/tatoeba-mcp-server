@@ -2,7 +2,7 @@ import { mkdtemp, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { readSentences } from "~/gateway/sentence-reader";
+import { readSentences } from "./sentence-reader.js";
 
 async function collectAll<T>(gen: AsyncGenerator<T>): Promise<T[]> {
   const results: T[] = [];

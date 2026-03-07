@@ -1,6 +1,6 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
-import type { Link } from "~/domain/link";
+import type { Link } from "../domain/link.js";
 
 export async function* readLinks(filePath: string): AsyncGenerator<Link> {
   const stream = createReadStream(filePath, { encoding: "utf-8" });

@@ -1,6 +1,6 @@
 import { createReadStream } from "node:fs";
 import { createInterface } from "node:readline";
-import type { Sentence } from "~/domain/sentence";
+import type { Sentence } from "../domain/sentence.js";
 
 const TEXT_LIMIT_LENGTH = 100;
 const FALLBACK_DATE = new Date("1970-01-01T00:00:00Z");
