@@ -1,10 +1,10 @@
 import path from "node:path";
 import type Database from "better-sqlite3";
-import type { Link } from "~/domain/link";
-import type { Sentence } from "~/domain/sentence";
-import { initDatabase } from "~/gateway/database";
-import { readLinks } from "~/gateway/link-reader";
-import { readSentences } from "~/gateway/sentence-reader";
+import type { Link } from "../../domain/link.js";
+import type { Sentence } from "../../domain/sentence.js";
+import { initDatabase } from "../../gateway/database.js";
+import { readLinks } from "../../gateway/link-reader.js";
+import { readSentences } from "../../gateway/sentence-reader.js";
 
 const BATCH_SIZE = 10000;
 

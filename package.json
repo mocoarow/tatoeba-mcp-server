@@ -4,12 +4,12 @@
   "description": "MCP server for searching Tatoeba example sentences",
   "type": "module",
   "bin": {
-    "tatoeba-mcp-server": "./dist/main.js"
+    "tatoeba-mcp-server": "./dist/cmd/server/main.js"
   },
   "scripts": {
-    "dev": "tsx src/main.ts",
+    "dev": "tsx src/cmd/server/main.ts",
     "build": "tsc",
-    "start": "node dist/main.js",
+    "start": "node dist/cmd/server/main.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import type Database from "better-sqlite3";
 import { afterEach, describe, expect, it } from "vitest";
-import { initDatabase } from "~/gateway/database";
+import { initDatabase } from "./database.js";
 
 describe("initDatabase", () => {
   let db: Database.Database | undefined;
