@@ -28,7 +28,9 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/package.json ./
 
-ENV TATOEBA_DB_PATH=/app/tatoeba.db
+RUN mkdir /app/data && chown appuser:appgroup /app/data
+
+ENV TATOEBA_DB_PATH=/app/data/tatoeba.db
 
 USER appuser
 

@@ -22,7 +22,16 @@ CREATE TABLE IF NOT EXISTS link (
 const CREATE_LINK_DST_INDEX =
   "CREATE INDEX IF NOT EXISTS idx_link_dst ON link(dst);";
 
-export function initDatabase(dbPath: string): Database.Database {
+export function initDatabase(
+  dbPath: string,
+  options?: { readonly?: boolean },
+): Database.Database {
+  const readonly = options?.readonly ?? false;
+
+  if (readonly) {
+    return new Database(dbPath, { readonly, fileMustExist: true });
+  }
+
   const db = new Database(dbPath);
   db.pragma("journal_mode = WAL");
   db.pragma("foreign_keys = OFF");
