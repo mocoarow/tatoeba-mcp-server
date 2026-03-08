@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "tatoeba": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "./tatoeba.db:/app/data/tatoeba.db",
+        "mocoarow/tatoeba-mcp-server:v0.1.0"
+      ]
+    }
+  }
+}

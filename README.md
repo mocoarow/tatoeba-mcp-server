@@ -99,6 +99,29 @@ docker run -v /path/to/tatoeba.db:/app/tatoeba.db tatoeba-mcp-server
 
 Add the following to `.mcp.json`:
 
+#### Using Docker (recommended)
+
+```json
+{
+  "mcpServers": {
+    "tatoeba": {
+      "command": "docker",
+      "args": [
+        "run", "--rm", "-i",
+        "-v", "./tatoeba.db:/app/data/tatoeba.db",
+        "mocoarow/tatoeba-mcp-server:v0.1.0"
+      ]
+    }
+  }
+}
+```
+
+Replace `./tatoeba.db` with the path to your SQLite database file.
+
+See [`.mcp.json.example`](.mcp.json.example) for a ready-to-use template.
+
+#### Using Node.js
+
 ```json
 {
   "mcpServers": {
