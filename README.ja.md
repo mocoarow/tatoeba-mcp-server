@@ -67,6 +67,61 @@ npx tsx src/cmd/import/main.ts . tatoeba.db
 
 100文字を超える例文はスキップされます。
 
+## MCP サーバーの起動
+
+### npx を使う（開発時）
+
+```shell
+TATOEBA_DB_PATH=./tatoeba.db npx tsx src/cmd/server/main.ts
+```
+
+### Node.js を使う（ビルド後）
+
+```shell
+npm run build
+TATOEBA_DB_PATH=./tatoeba.db node dist/cmd/server/main.js
+```
+
+### Docker を使う
+
+```shell
+docker build -t tatoeba-mcp-server .
+docker run -v /path/to/tatoeba.db:/app/tatoeba.db tatoeba-mcp-server
+```
+
+### 環境変数
+
+| 変数名 | 説明 | デフォルト値 |
+|--------|------|-------------|
+| `TATOEBA_DB_PATH` | SQLite データベースのパス | `tatoeba.db` |
+
+### Claude Code での設定
+
+`.mcp.json` に以下を追加します:
+
+```json
+{
+  "mcpServers": {
+    "tatoeba": {
+      "command": "node",
+      "args": ["/path/to/tatoeba-mcp-server/dist/cmd/server/main.js"],
+      "env": {
+        "TATOEBA_DB_PATH": "/path/to/tatoeba.db"
+      }
+    }
+  }
+}
+```
+
+### 利用可能なツール
+
+| ツール名 | 説明 |
+|----------|------|
+| `search_sentences` | テキストの部分一致で例文を検索 |
+| `get_sentence` | 文番号から特定の例文を取得 |
+| `get_translations` | 指定した例文の翻訳をすべて取得 |
+| `search_sentences_with_translations` | 例文を検索し、翻訳とともに返却 |
+
 ## 開発
 
 ```shell
@@ -108,5 +163,11 @@ src/
 │   ├── database.ts            # SQLite DB 初期化・テーブル作成
 │   ├── sentence-reader.ts     # sentences_detailed.tsv パーサー
 │   └── link-reader.ts         # links.csv パーサー
-└── main.ts                    # MCP サーバー（開発中）
+├── mcp/
+│   └── server.ts              # MCP サーバー・ツール登録
+├── service/
+│   └── sentence-repository.ts # リポジトリインターフェース
+└── cmd/
+    └── server/
+        └── main.ts            # MCP サーバーエントリポイント
 ```

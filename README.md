@@ -67,6 +67,61 @@ Files imported:
 
 Sentences exceeding 100 characters are skipped.
 
+## Starting the MCP Server
+
+### Using npx (development)
+
+```shell
+TATOEBA_DB_PATH=./tatoeba.db npx tsx src/cmd/server/main.ts
+```
+
+### Using Node.js (after build)
+
+```shell
+npm run build
+TATOEBA_DB_PATH=./tatoeba.db node dist/cmd/server/main.js
+```
+
+### Using Docker
+
+```shell
+docker build -t tatoeba-mcp-server .
+docker run -v /path/to/tatoeba.db:/app/tatoeba.db tatoeba-mcp-server
+```
+
+### Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `TATOEBA_DB_PATH` | Path to the SQLite database | `tatoeba.db` |
+
+### Claude Code Configuration
+
+Add the following to `.mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "tatoeba": {
+      "command": "node",
+      "args": ["/path/to/tatoeba-mcp-server/dist/cmd/server/main.js"],
+      "env": {
+        "TATOEBA_DB_PATH": "/path/to/tatoeba.db"
+      }
+    }
+  }
+}
+```
+
+### Available Tools
+
+| Tool | Description |
+|------|-------------|
+| `search_sentences` | Search sentences by partial text match |
+| `get_sentence` | Get a specific sentence by its sentence number |
+| `get_translations` | Get all translations of a given sentence |
+| `search_sentences_with_translations` | Search sentences and return with translations |
+
 ## Development
 
 ```shell
@@ -108,5 +163,11 @@ src/
 │   ├── database.ts            # SQLite DB initialization & table creation
 │   ├── sentence-reader.ts     # sentences_detailed.tsv parser
 │   └── link-reader.ts         # links.csv parser
-└── main.ts                    # MCP server (in development)
+├── mcp/
+│   └── server.ts              # MCP server & tool registration
+├── service/
+│   └── sentence-repository.ts # Repository interface
+└── cmd/
+    └── server/
+        └── main.ts            # MCP server entry point
 ```
